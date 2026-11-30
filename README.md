@@ -1,5 +1,7 @@
 # 2026 Fantasy Baseball Draft Model
 
+> **Temporarily public:** this repository will be public for two weeks only, until **December 14, 2026**. After that I'll make it private again, because this is the model I use in an active league and I don't want my league mates to see it.
+
 A draft-day decision tool for a 12-team ESPN **points** league. It turns public player projections into one number per player, **Points Above Replacement (PAR)**, that compares hitters and pitchers on the same scale. During a live draft, it updates the board after every pick.
 
 Built in **Excel + Power Query**, with an **R** script for pulling ESPN data and two small **regression models** for stats that the projections don't include.
