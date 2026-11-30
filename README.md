@@ -4,6 +4,8 @@ A draft-day decision tool for a 12-team ESPN **points** league. It turns public 
 
 Built in **Excel + Power Query**, with an **R** script for pulling ESPN data and two small **regression models** for stats that the projections don't include.
 
+> **Snapshot:** this version was last updated with **72 games left in the season**. The projections, replacement levels and PAR values all cover those remaining games.
+
 ---
 
 ## The problem
@@ -63,7 +65,7 @@ The fits are modest, but these are low-count stats. A reasonable estimate beats 
 - The replacement player's **points per game** at that depth becomes the position's baseline. UTIL uses the highest baseline of any position.
 
 ### 5. Calculate Points Above Replacement
-The model is built to be **re-run partway through the season**, not just before Opening Day. Each player is valued over the **games remaining in the window being evaluated**. In the version committed here, that's 72 games for hitters, 14 starts for SP and 36 appearances for RP. For hitters:
+The model is built to be **re-run partway through the season**, not just before Opening Day. Each player is valued over the **games remaining in the window being evaluated**. This snapshot was last updated with 72 games left in the season, so the window is 72 games for hitters, 14 starts for SP and 36 appearances for RP. For hitters:
 
 ```
 PAR = Points + (N − G) × ReplacementPPG − N × ReplacementPPG      (N = games in the window)
