@@ -63,13 +63,13 @@ The fits are modest, but these are low-count stats. A reasonable estimate beats 
 - The replacement player's **points per game** at that depth becomes the position's baseline. UTIL uses the highest baseline of any position.
 
 ### 5. Calculate Points Above Replacement
-For hitters, over a 72-game window:
+The model is built to be **re-run partway through the season**, not just before Opening Day. Each player is valued over the **games remaining in the window being evaluated**. In the version committed here, that's 72 games for hitters, 14 starts for SP and 36 appearances for RP. For hitters:
 
 ```
-PAR = Points + (72 − G) × ReplacementPPG − 72 × ReplacementPPG
+PAR = Points + (N − G) × ReplacementPPG − N × ReplacementPPG      (N = games in the window)
 ```
 
-When a player is projected for fewer games, the missing games are filled at replacement level, because you'd stream a replacement into his slot. Pitchers work the same way against 14 starts (SP) or 36 appearances (RP), with the filled-in games discounted (85% and 95%). Pitcher PAR is then scaled by 0.9 overall, which reflects more pitching depth on the waiver wire.
+When a player is projected for fewer games than the window, the missing games are filled at replacement level, because you'd stream a replacement into his slot. This handles injured or part-time players without throwing them out. Pitchers work the same way against their own windows, with the filled-in games discounted (85% for SP, 95% for RP). Pitcher PAR is then scaled by 0.9 overall, which reflects more pitching depth on the waiver wire.
 
 All of this happens in Power Query (`MasterHitterTable`, `MasterPitcherTable`, which are appended into `StackedTable`). Each player's **ESPN default rank** is matched in with a fuzzy name join, so you can spot players the market under- or over-values.
 
@@ -103,9 +103,10 @@ Resources/
 ## Running it
 
 1. Open `2026_Main_Model.xlsx` in Excel (Microsoft 365. The workbook needs `XLOOKUP` and `FILTER`).
-2. Power Query reads files from absolute paths. Update them under **Data → Queries & Connections**, or edit the `File.Contents(...)` paths.
-3. To refresh position eligibility, run `PositionMappingScript.R` (needs `httr` and `data.table`). Change the season and league ID in the API URL, and the file paths, to match your setup.
-4. Choose **Data → Refresh All**, then draft from **Draft UX** and **Best Available**.
+2. For a mid-season update, swap in rest-of-season projections and set the window lengths in the `MasterHitterTable` and `MasterPitcherTable` queries to the games remaining.
+3. Power Query reads files from absolute paths. Update them under **Data → Queries & Connections**, or edit the `File.Contents(...)` paths.
+4. To refresh position eligibility, run `PositionMappingScript.R` (needs `httr` and `data.table`). Change the season and league ID in the API URL, and the file paths, to match your setup.
+5. Choose **Data → Refresh All**, then draft from **Draft UX** and **Best Available**.
 
 ## Tools and techniques
 - **Power Query (M)**: unpivot/merge/group transformations, fuzzy joins, queries that use each other's output
