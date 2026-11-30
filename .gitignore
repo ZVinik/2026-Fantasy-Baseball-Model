@@ -1,0 +1,16 @@
+# Office lock / temp files
+~$*
+*.tmp
+
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Unrelated file that lives in this folder
+DD_DOB_ECB_Violations_2019-07-10.xlsx
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
